@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student academic profile, goals, exam configuration, and workspace preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "academicLevel": { "type": "string", "enum": ["Class 9", "Class 10", "Class 11", "Class 12", "Drop Year", "College", "Other"] },
+        "otherAcademicLevel": { "type": "string", "maxLength": 100 },
+        "academicBoard": { "type": "string", "maxLength": 80 },
+        "onboardingCompleted": { "type": "boolean" },
+        "examGoalType": { "type": "string", "enum": ["neet", "school", "other", "undecided"] },
+        "targetScore": { "type": "number" },
+        "targetPercentage": { "type": "number" },
+        "expectedYear": { "type": "number" },
+        "examDate": { "type": "string", "maxLength": 20 },
+        "targetInstitution": { "type": "string", "maxLength": 120 },
+        "customGoal": { "type": "string", "maxLength": 120 },
+        "avatarColor": { "type": "string", "maxLength": 32 },
+        "examConfig": { "type": "object" },
+        "preferences": { "type": "object" },
+        "longestNoBacklogStreak": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "onboardingCompleted", "examGoalType"]
+    },
+    "UserContactPII": {
+      "title": "UserContactPII",
+      "description": "Private contact information isolated from general profile reads.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    },
+    "MockTest": {
+      "title": "MockTest",
+      "description": "Recorded NEET mock test score and question accuracy breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "totalMarks": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "physicsMarks": { "type": "number" },
+        "chemistryMarks": { "type": "number" },
+        "biologyMarks": { "type": "number" },
+        "botanyMarks": { "type": "number" },
+        "zoologyMarks": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "unattemptedCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "chapterPerformance": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "date", "totalMarks", "maxMarks", "physicsMarks", "chemistryMarks", "biologyMarks", "correctCount", "incorrectCount", "unattemptedCount", "totalQuestions"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Recorded study activity session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Botany", "Zoology"] },
+        "chapterName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "activityType": { "type": "string", "enum": ["lecture", "practice", "revision"] },
+        "durationMinutes": { "type": "number" },
+        "sessionTime": { "type": "string", "maxLength": 16 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapterName", "activityType", "durationMinutes", "date"]
+    },
+    "TodoTask": {
+      "title": "TodoTask",
+      "description": "Daily academic task item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Botany", "Zoology", "General"] },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "priority", "dueDate", "completed"]
+    },
+    "BacklogItem": {
+      "title": "BacklogItem",
+      "description": "Pending academic topic or chapter backlog record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Botany", "Zoology"] },
+        "chapterName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "estimatedMinutes": { "type": "number" },
+        "targetDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapterName", "topic", "priority", "estimatedMinutes", "targetDate", "status"]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "Progress, notes, and revision records for an official NEET syllabus chapter.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "revisionCount": { "type": "number" },
+        "lastRevisedAt": { "type": "string", "maxLength": 40 },
+        "revisionDates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chapterId", "status", "revisionCount"]
+    },
+    "CustomSyllabusTopic": {
+      "title": "CustomSyllabusTopic",
+      "description": "Student-created custom syllabus topic distinct from the official syllabus.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Botany", "Zoology"] },
+        "classLevel": { "type": "string", "enum": ["11", "12"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "revisionCount": { "type": "number" },
+        "lastRevisedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "classLevel", "name", "status"]
+    },
+    "PracticeLog": {
+      "title": "PracticeLog",
+      "description": "Recorded question-solving practice log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Botany", "Zoology"] },
+        "chapterName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "topic": { "type": "string", "maxLength": 160 },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "unattemptedCount": { "type": "number" },
+        "timeSpentMinutes": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard", "mixed"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "subject", "chapterName", "totalQuestions", "correctCount", "incorrectCount", "unattemptedCount"]
+    },
+    "UpcomingTest": {
+      "title": "UpcomingTest",
+      "description": "Scheduled upcoming examination or coaching test.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "scheduledDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "testType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "scheduledDate", "testType", "completed"]
+    },
+    "UserNotificationState": {
+      "title": "UserNotificationState",
+      "description": "Read/dismissed state for notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "notificationKey": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "dismissed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "notificationKey", "read", "dismissed"]
+    },
+    "AiInsightRecord": {
+      "title": "AiInsightRecord",
+      "description": "Saved AI preparation insight snapshot and recommended next-day plan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "overallAnalysis": { "type": "string", "maxLength": 5000 },
+        "subjectAnalysis": { "type": "object" },
+        "weakAreas": { "type": "array" },
+        "consistencyAnalysis": { "type": "string", "maxLength": 3000 },
+        "backlogPriorities": { "type": "array" },
+        "dailyPlan": { "type": "array" },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "overallAnalysis", "generatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile, goals, exam configuration, and preferences."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserContactPII" },
+      "description": "Isolated user PII contact info (email, phone)."
+    },
+    "/users/{userId}/mockTests/{testId}": {
+      "schema": { "$ref": "#/entities/MockTest" },
+      "description": "User's NEET mock test records."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "User's study hour sessions."
+    },
+    "/users/{userId}/todos/{todoId}": {
+      "schema": { "$ref": "#/entities/TodoTask" },
+      "description": "User's daily To-Do tasks."
+    },
+    "/users/{userId}/backlogs/{backlogId}": {
+      "schema": { "$ref": "#/entities/BacklogItem" },
+      "description": "User's academic backlog items."
+    },
+    "/users/{userId}/chapterProgress/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterProgress" },
+      "description": "User's chapter completion and revision records."
+    },
+    "/users/{userId}/customTopics/{topicId}": {
+      "schema": { "$ref": "#/entities/CustomSyllabusTopic" },
+      "description": "User's custom syllabus topics."
+    },
+    "/users/{userId}/practiceLogs/{logId}": {
+      "schema": { "$ref": "#/entities/PracticeLog" },
+      "description": "User's question-solving practice logs."
+    },
+    "/users/{userId}/upcomingTests/{upcomingTestId}": {
+      "schema": { "$ref": "#/entities/UpcomingTest" },
+      "description": "User's upcoming scheduled tests."
+    },
+    "/users/{userId}/notificationStates/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotificationState" },
+      "description": "Read and dismissed state for notifications."
+    },
+    "/users/{userId}/aiInsights/{insightId}": {
+      "schema": { "$ref": "#/entities/AiInsightRecord" },
+      "description": "Generated AI preparation insights and plan snapshots."
+    }
+  }
+}
